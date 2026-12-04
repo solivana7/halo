@@ -11,7 +11,7 @@ export async function queryClaude(query: string): Promise<LLMQueryResult> {
   try {
     const client = new Anthropic({ apiKey: key });
     const res: any = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: "claude-sonnet-4-6",
       max_tokens: 1500,
       tools: [{ type: "web_search_20250305" as any, name: "web_search", max_uses: 5 } as any],
       messages: [{ role: "user", content: query }],
