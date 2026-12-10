@@ -5,6 +5,7 @@
 // spas, wellness centers).
 
 import type { ScanRecord } from "./storage";
+import { citationHost } from "@/lib/citations";
 
 export type OutreachHit = {
   query: string;
@@ -150,7 +151,7 @@ export function buildOutreachTargets(
     if (!result.citations || result.citations.length === 0) continue;
 
     for (const citation of result.citations) {
-      const domain = stripDomain(citation.url);
+      const domain = citationHost(citation);
       if (!domain) continue;
       if (SKIP_DOMAINS.has(domain)) continue;
       if (brandHost && domain.includes(brandHost)) continue;

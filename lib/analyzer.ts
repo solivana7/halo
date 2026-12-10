@@ -1,4 +1,5 @@
 import type { LLMQueryResult } from "./queriers/types";
+import { citationHost } from "@/lib/citations";
 
 export type CitationAnalysis = {
   cited: boolean;
@@ -18,14 +19,6 @@ const NUMBERED_ITEM_RE = /^\s*(\d+)[\.\)]\s+(.+)$/gm;
 
 function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function stripDomain(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-  } catch {
-    return url.toLowerCase();
-  }
 }
 
 export function analyzeResult(
@@ -51,7 +44,7 @@ export function analyzeResult(
   // Brand URL in citations?
   const brandUrlCited =
     !!brand.domain &&
-    result.citations.some((c) => stripDomain(c.url).includes(brand.domain!.toLowerCase()));
+    result.citations.some((c) => (citationHost(c) ?? c.url.toLowerCase()).includes(brand.domain!.toLowerCase()));
 
   // Which competitors got name-checked?
   const competitorsMentioned: string[] = [];
